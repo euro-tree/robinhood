@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import {
   ArrowDownLeft, ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, Bitcoin, BriefcaseBusiness,
   Check, CircleHelp, Clock3, Coins, Compass, Download, Eye, EyeOff, FileUp, HelpCircle,
@@ -9,6 +9,8 @@ import type { Account, Asset, Candle, Preferences, Quote, Trade } from '../types
 import { cents, currency, percent, quantityFormat, signedCurrency } from '../lib/money';
 import { assetKey, featured, formatChartTime } from '../lib/appConfig';
 import type { Page, Range } from '../lib/appConfig';
+
+export const StockLogosContext = createContext<Record<string, string>>({});
 
 export function Onboarding({ balance, setBalance, onSubmit }: { balance: string; setBalance: (value: string) => void; onSubmit: () => void }) {
   return (
@@ -78,9 +80,19 @@ export function Dashboard({ account, quotes, portfolioValue, holdingsValue, tota
 }
 
 export function AssetAvatar({ asset, size = 'normal' }: { asset: Asset; size?: 'normal' | 'large' }) {
+  const logos = useContext(StockLogosContext);
   const colors: Record<string, string> = { BTC: 'orange', ETH: 'purple', SOL: 'indigo', SPY: 'blue', QQQ: 'blue' };
   const color = colors[asset.symbol] ?? (asset.type === 'crypto' ? 'green' : 'blue');
-  return <div className={`asset-avatar ${size === 'large' ? 'avatar-large' : ''} avatar-${color}`}>{asset.symbol === 'BTC' ? <Bitcoin size={size === 'large' ? 24 : 19} /> : asset.symbol.slice(0, 1)}</div>;
+  const logo = logos[assetKey(asset)];
+  const [failedLogo, setFailedLogo] = useState<string>();
+  const showLogo = logo && failedLogo !== logo;
+  return (
+    <div className={`asset-avatar ${size === 'large' ? 'avatar-large' : ''} avatar-${color}`}>
+      {showLogo
+        ? <img src={logo} alt="" loading="lazy" onError={() => setFailedLogo(logo)} />
+        : asset.symbol === 'BTC' ? <Bitcoin size={size === 'large' ? 24 : 19} /> : asset.symbol.slice(0, 1)}
+    </div>
+  );
 }
 
 export function AssetRow({ asset, quote, onOpen, onAdd, isWatched }: { asset: Asset; quote?: Quote; onOpen: () => void; onAdd: () => void; isWatched: boolean }) {

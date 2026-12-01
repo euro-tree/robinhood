@@ -260,6 +260,86 @@ export async function searchAssets(query: string, finnhubKey: string, twelveData
   throw reason instanceof Error ? reason : new Error('No matching assets found.');
 }
 
+async function getStockLogo(
+  asset: Asset,
+  finnhubKey: string,
+  twelveDataKey: string,
+  stockProvider: 'finnhub' | 'twelveData' = 'finnhub',
+): Promise<string | undefined> {
+  if (asset.type !== 'stock') return undefined;
+  const providers = stockProvider === 'finnhub' ? [finnhub, twelveData] : [twelveData, finnhub];
+
+  for (const provider of providers) {
+    const apiKey = provider === finnhub ? finnhubKey : twelveDataKey;
+    if (!apiKey) continue;
+
+    try {
+      let url: string | undefined;
+      if (provider === finnhub) {
+        const profile = await request<{ logo?: string }>(
+          `https://finnhub.io/api/v1/stock/profile2?symbol=${encodeURIComponent(asset.symbol)}&token=${encodeURIComponent(apiKey)}`,
+          `fh:logo:${keyFingerprint(apiKey)}:${asset.symbol}`,
+          86_400_000,
+        );
+        url = profile.logo;
+      } else {
+        const result = await request<{ url?: string }>(
+          `https://api.twelvedata.com/logo?symbol=${encodeURIComponent(asset.symbol)}&apikey=${encodeURIComponent(apiKey)}`,
+          `td:logo:${keyFingerprint(apiKey)}:${asset.symbol}`,
+          86_400_000,
+        );
+        url = result.url;
+      }
+      if (url && URL.canParse(url) && new URL(url).protocol === 'https:') return url;
+    } catch (error) {
+      console.warn(`Could not load a logo for ${asset.symbol} from ${provider.name}.`, error);
+    }
+  }
+
+  return undefined;
+}
+
+export async function getAssetLogos(
+  assets: Asset[],
+  finnhubKey: string,
+  twelveDataKey: string,
+  stockProvider: 'finnhub' | 'twelveData' = 'finnhub',
+): Promise<Map<string, string>> {
+  const logos = new Map<string, string>();
+  const crypto = assets.filter((asset) => asset.type === 'crypto');
+
+  if (crypto.length) {
+    try {
+      const ids = [...new Set(crypto.map((asset) => asset.id))];
+      const rows = await request<Array<{ id: string; image?: string }>>(
+        `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids.join(','))}&order=market_cap_desc&per_page=${ids.length}&page=1&sparkline=false`,
+        `cg:logos:${ids.sort().join(',')}`,
+        86_400_000,
+      );
+      const assetsById = new Map(crypto.map((asset) => [asset.id, asset]));
+      rows.forEach((row) => {
+        const url = row.image;
+        if (assetsById.has(row.id) && url && URL.canParse(url) && new URL(url).protocol === 'https:') {
+          logos.set(`crypto:${row.id}`, url);
+        }
+      });
+    } catch (error) {
+      console.warn('Could not load cryptocurrency logos from CoinGecko.', error);
+    }
+  }
+
+  const stocks = assets.filter((asset) => asset.type === 'stock');
+  const stockLogos = await Promise.all(stocks.map(async (asset) => [
+    `stock:${asset.id}`,
+    await getStockLogo(asset, finnhubKey, twelveDataKey, stockProvider),
+  ] as const));
+  stockLogos.forEach(([key, url]) => {
+    if (url) logos.set(key, url);
+  });
+
+  return logos;
+}
+
 export function getQuote(asset: Asset, finnhubKey: string, twelveDataKey: string, stockProvider: 'finnhub' | 'twelveData' = 'finnhub', forceFresh = false): Promise<Quote> {
   const providers = asset.type === 'crypto'
     ? [coinGecko, coincap]

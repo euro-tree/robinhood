@@ -141,6 +141,7 @@ h1, h2, h3, .summary-value { font-family: -apple-system, BlinkMacSystemFont, 'Se
 .asset-row { align-items: center; border-top: 1px solid var(--border); display: flex; gap: 9px; min-height: 61px; }
 .asset-main { align-items: center; background: transparent; border: 0; display: flex; flex: 1; gap: 10px; min-width: 0; padding: 0; text-align: left; }
 .asset-avatar { align-items: center; background: #edf1ee; border-radius: 50%; color: #57635b; display: flex; flex: 0 0 auto; font-size: 13px; font-weight: 700; height: 35px; justify-content: center; width: 35px; }
+.asset-avatar img { border-radius: inherit; height: 100%; object-fit: contain; width: 100%; }
 .avatar-orange { background: #fff0e6; color: #e99738; }
 .avatar-purple { background: #f0edff; color: #7567ce; }
 .avatar-indigo { background: #e8f0ff; color: #6277cb; }

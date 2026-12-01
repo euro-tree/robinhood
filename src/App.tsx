@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Bell, Check, LineChart, Menu, Settings, ShieldCheck, Sparkles } from 'lucide-react';
 import type { Account, Asset, Candle, Preferences, Quote, Trade } from './types';
 import { cents, precision, quantityFormat } from './lib/money';
-import { getBatchQuotes, getHistory, getQuote, searchAssets } from './lib/dataProviders';
+import { getAssetLogos, getBatchQuotes, getHistory, getQuote, searchAssets } from './lib/dataProviders';
 import { defaultAccount, exportAccount, importAccount, loadAccount, loadPreferences, saveAccount, savePreferences } from './lib/storage';
 import { assetKey, featured, localDateKey, navItems } from './lib/appConfig';
 import type { Page, Range } from './lib/appConfig';
 import {
   ActivityPage, AssetDetail, Dashboard, MarketPage, Onboarding, PortfolioPage, SettingsPage,
+  StockLogosContext,
 } from './components/AppViews';
 
 function App() {
@@ -16,6 +17,8 @@ function App() {
   const [page, setPage] = useState<Page>('home');
   const [selected, setSelected] = useState<Asset | null>(null);
   const [quotes, setQuotes] = useState<Record<string, Quote>>({});
+  const [stockLogos, setStockLogos] = useState<Record<string, string>>({});
+  const requestedLogoKeys = useRef(new Set<string>());
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Asset[]>([]);
   const [searching, setSearching] = useState(false);
@@ -46,6 +49,28 @@ function App() {
     const all = [...visibleAssets, ...results, ...(selected ? [selected] : [])];
     return [...new Map(all.map((asset) => [assetKey(asset), asset])).values()];
   }, [results, selected, visibleAssets]);
+
+  useEffect(() => {
+    const requests = updateAssets
+      .flatMap((asset) => {
+        const requestKey = `${preferences.stockProvider}:${preferences.finnhubKey}:${preferences.twelveDataKey}:${assetKey(asset)}`;
+        if (requestedLogoKeys.current.has(requestKey)) return [];
+        requestedLogoKeys.current.add(requestKey);
+        return [{ asset, requestKey }];
+      });
+
+    void getAssetLogos(
+      requests.map(({ asset }) => asset),
+      preferences.finnhubKey,
+      preferences.twelveDataKey,
+      preferences.stockProvider,
+    ).then((logos) => {
+      setStockLogos((current) => ({
+        ...current,
+        ...Object.fromEntries(logos),
+      }));
+    });
+  }, [preferences.finnhubKey, preferences.stockProvider, preferences.twelveDataKey, updateAssets]);
 
   const notify = useCallback((message: string) => {
     setToast(message);
@@ -404,6 +429,7 @@ function App() {
   };
 
   return (
+    <StockLogosContext.Provider value={stockLogos}>
     <div className="app-shell">
       <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <div className="brand"><div className="brand-mark"><LineChart size={20} strokeWidth={2.7} /></div><span>trade<span className="brand-accent">game</span></span></div>
@@ -453,6 +479,7 @@ function App() {
         <button className={page === 'settings' ? 'active' : ''} onClick={() => goTo('settings')}><Settings size={19} /><span>Settings</span></button>
       </nav>
     </div>
+    </StockLogosContext.Provider>
   );
 }
 
