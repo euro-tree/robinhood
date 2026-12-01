@@ -1,49 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #202a24;
-  background: #f7f9f7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #1d1d1f;
+  background: #f5f5f7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   font-optical-sizing: auto;
-  --page: #f7f9f7;
+  --page: #f5f5f7;
   --surface: #fff;
-  --surface-alt: #f7f9f7;
-  --surface-hover: #f1f5f2;
-  --border: #e8ede9;
-  --border-strong: #dce5de;
-  --text: #202a24;
-  --muted: #7d8981;
-  --muted-dark: #526058;
-  --green: #17865b;
-  --green-dark: #116b48;
-  --green-soft: #eaf6ef;
-  --red: #d25454;
-  --red-soft: #fff0ef;
-  --shadow: 0 2px 6px rgba(30, 50, 37, .035), 0 10px 24px rgba(30, 50, 37, .025);
+  --surface-alt: #f5f5f7;
+  --surface-hover: #ededf0;
+  --border: rgba(60, 60, 67, .12);
+  --border-strong: rgba(60, 60, 67, .2);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --muted-dark: #424245;
+  --green: #16834b;
+  --green-dark: #126a3d;
+  --green-soft: #edf6f0;
+  --red: #d64545;
+  --red-soft: #fff1f0;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .025), 0 10px 30px rgba(0, 0, 0, .035);
   --sidebar: #fff;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #111713;
-  --surface: #18211b;
-  --surface-alt: #1d2821;
-  --surface-hover: #253229;
-  --border: #29362d;
-  --border-strong: #39483d;
-  --text: #edf4ee;
-  --muted: #96a39a;
-  --muted-dark: #b7c1ba;
-  --green: #60d19a;
-  --green-dark: #7be0ad;
-  --green-soft: #1e3528;
-  --red: #fa8580;
+  --page: #111113;
+  --surface: #1c1c1e;
+  --surface-alt: #2c2c2e;
+  --surface-hover: #38383a;
+  --border: #38383a;
+  --border-strong: #48484a;
+  --text: #f5f5f7;
+  --muted: #98989d;
+  --muted-dark: #c5c5ca;
+  --green: #64c887;
+  --green-dark: #78d698;
+  --green-soft: #203629;
+  --red: #ff6961;
   --red-soft: #3a2525;
-  --shadow: 0 3px 14px rgba(0, 0, 0, .13);
-  --sidebar: #151d18;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 12px 32px rgba(0, 0, 0, .16);
+  --sidebar: #1c1c1e;
 }
 
 * { box-sizing: border-box; }
@@ -58,7 +56,7 @@ a { color: var(--green); }
   background: var(--sidebar); border-right: 1px solid var(--border); bottom: 0; display: flex; flex-direction: column;
   left: 0; padding: 27px 17px 17px; position: fixed; top: 0; width: 238px; z-index: 20;
 }
-.brand { align-items: center; display: flex; font: 800 20px/1 'Manrope', sans-serif; gap: 10px; letter-spacing: -1px; margin: 3px 0 48px 6px; }
+.brand { align-items: center; display: flex; font: 800 20px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; gap: 10px; letter-spacing: -1px; margin: 3px 0 48px 6px; }
 .brand-mark { align-items: center; background: #1b885c; border-radius: 10px; color: white; display: flex; height: 34px; justify-content: center; width: 34px; }
 .brand-accent { color: var(--green); }
 .workspace-label, .eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.12px; }
@@ -96,7 +94,7 @@ a { color: var(--green); }
 .mobile-nav { display: none; }
 
 h1, h2, h3, p { margin-top: 0; }
-h1, h2, h3, .summary-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
+h1, h2, h3, .summary-value { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .welcome-row, .page-heading { align-items: flex-end; display: flex; justify-content: space-between; margin-bottom: 24px; }
 .welcome-row h1, .page-heading h1 { font-size: 28px; letter-spacing: -1.05px; line-height: 1.2; margin: 9px 0 5px; }
 .welcome-row p, .page-heading p { color: var(--muted); font-size: 12px; margin: 0; }
@@ -229,7 +227,7 @@ h1, h2, h3, .summary-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
 .watch-button { align-items: center; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px; color: var(--muted-dark); display: inline-flex; font-size: 10px; font-weight: 600; gap: 6px; margin-left: auto; padding: 7px 10px; }
 .watch-button:hover, .watch-button.in-watchlist { background: var(--green-soft); border-color: transparent; color: var(--green); }
 .asset-current-price { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.asset-current-price > strong { font: 700 27px 'Manrope', sans-serif; letter-spacing: -.8px; }
+.asset-current-price > strong { font: 700 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -.8px; }
 .asset-current-price > span { align-items: center; display: inline-flex; font-size: 10px; gap: 4px; }
 .asset-current-price small { color: var(--muted); margin-left: 2px; }
 .detail-price-skeleton { height: 28px; margin-top: 18px; width: 145px; }
@@ -237,7 +235,7 @@ h1, h2, h3, .summary-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
 .detail-chart-panel { padding: 8px 16px 0; }
 .chart-toolbar { align-items: center; display: flex; justify-content: space-between; padding: 6px 0 0; }
 .chart-value-date { display: grid; gap: 4px; }
-.chart-value-date strong { font: 700 15px 'Manrope', sans-serif; }
+.chart-value-date strong { font: 700 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .chart-value-date span { color: var(--muted); font-size: 9px; }
 .range-picker { background: var(--surface-alt); border-radius: 6px; display: flex; gap: 2px; padding: 3px; }
 .range-picker button { background: transparent; border: 0; border-radius: 4px; color: var(--muted); font-size: 9px; padding: 5px 8px; }
@@ -307,7 +305,7 @@ h1, h2, h3, .summary-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
 
 .portfolio-total { display: grid; gap: 5px; text-align: right; }
 .portfolio-total span { color: var(--muted); font-size: 9px; }
-.portfolio-total strong { font: 700 20px 'Manrope', sans-serif; }
+.portfolio-total strong { font: 700 20px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .portfolio-heading-actions { align-items: flex-end; display: flex; flex-direction: column; gap: 8px; }
 .portfolio-price-status { color: var(--muted); font-size: 9px; margin: -13px 0 14px; text-align: right; }
 .price-unavailable { color: var(--muted); font-size: 9px; }
@@ -315,7 +313,7 @@ h1, h2, h3, .summary-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
 .portfolio-stats > div { border-right: 1px solid var(--border); display: grid; gap: 5px; padding: 0 19px; }
 .portfolio-stats > div:last-child { border: 0; }
 .portfolio-stats span, .portfolio-stats small { color: var(--muted); font-size: 9px; }
-.portfolio-stats strong { font: 700 17px 'Manrope', sans-serif; }
+.portfolio-stats strong { font: 700 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .positions-panel .panel-header { align-items: center; }
 .table-scroll { overflow-x: auto; }
 .data-table { border-collapse: collapse; min-width: 720px; text-align: left; width: 100%; }
@@ -333,7 +331,7 @@ h1, h2, h3, .summary-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
 .portfolio-note { align-items: center; color: var(--muted); display: flex; font-size: 9px; gap: 6px; margin-top: 13px; }
 
 .activity-count { align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; display: flex; gap: 8px; padding: 9px 12px; }
-.activity-count strong { font: 700 17px 'Manrope', sans-serif; }
+.activity-count strong { font: 700 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .activity-count span { color: var(--muted); font-size: 9px; }
 .activity-panel { overflow: hidden; }
 .activity-toolbar { align-items: center; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; padding: 12px 15px; }
@@ -403,8 +401,8 @@ h1, h2, h3, .summary-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
 .onboarding-card > p { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 0 0 19px; }
 .field-label { display: block; font-size: 10px; font-weight: 700; margin-bottom: 7px; }
 .large-input { margin-bottom: 12px; }
-.large-input input { font: 700 17px 'Manrope', sans-serif; min-height: 43px; }
-.large-input span { font: 700 17px 'Manrope', sans-serif; }
+.large-input input { font: 700 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 43px; }
+.large-input span { font: 700 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .onboarding-safety { align-items: center; color: var(--green); display: flex; font-size: 9px; gap: 6px; justify-content: center; margin: 13px 0 10px; }
 .onboarding-card > small { color: var(--muted); display: block; font-size: 8px; text-align: center; }
 .toast { align-items: center; background: #20372a; border: 1px solid #315941; border-radius: 7px; bottom: 24px; box-shadow: 0 8px 25px rgba(0,0,0,.18); color: #e6f5eb; display: flex; font-size: 11px; gap: 8px; left: 50%; padding: 11px 15px; position: fixed; transform: translateX(-50%); z-index: 90; }
@@ -511,6 +509,155 @@ h1, h2, h3, .summary-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
   .toast { bottom: 72px; max-width: calc(100vw - 28px); white-space: nowrap; }
   .api-footnote { align-items: flex-start; flex-wrap: wrap; }
   .api-footnote span { margin-left: 0; }
+}
+
+.brand-mark { background: #16834b; border-radius: 11px; }
+.nav-item { border-radius: 10px; font-size: 14px; min-height: 45px; }
+.nav-item.active { background: color-mix(in srgb, var(--green) 10%, transparent); }
+.topbar {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+.page-content { padding-top: 40px; }
+.welcome-row h1, .page-heading h1 { font-size: 32px; letter-spacing: -1.2px; }
+.welcome-row p, .page-heading p { font-size: 14px; }
+.button { border-radius: 11px; font-size: 13px; min-height: 42px; padding: 0 16px; }
+.button-primary { background: #16834b; }
+.button-primary:hover { background: #126a3d; }
+.button-primary:disabled { background: #a7c7b5; }
+.button-danger { border-radius: 11px; }
+.summary-grid, .content-grid { gap: 18px; }
+.summary-card { border-radius: 18px; min-height: 178px; padding: 22px; }
+.summary-heading { font-size: 13px; }
+.summary-icon { border-radius: 10px; height: 34px; width: 34px; }
+.summary-value { font-size: 30px; letter-spacing: -1px; }
+.summary-change { font-size: 12px; }
+.summary-subtext { font-size: 12px; }
+.summary-action { font-size: 12px; }
+.panel { border-radius: 16px; }
+.panel-header { padding: 21px 22px 15px; }
+.panel-header h2, .settings-title h2, .trade-panel h2 { font-size: 16px; letter-spacing: -.3px; }
+.panel-header p, .settings-title p { font-size: 12px; }
+.asset-list { padding: 0 20px 9px; }
+.asset-row { gap: 12px; min-height: 70px; }
+.asset-main { gap: 12px; }
+.asset-avatar { height: 40px; width: 40px; }
+.asset-names { gap: 5px; }
+.asset-names strong { font-size: 13px; }
+.asset-names small { font-size: 11px; }
+.asset-quote { min-width: 92px; }
+.asset-quote strong { font-size: 13px; }
+.asset-quote span { font-size: 11px; }
+.delayed-badge { border-radius: 5px; font-size: 9px; padding: 3px 6px; }
+.empty-watchlist strong { font-size: 14px; }
+.empty-watchlist > span { font-size: 12px; }
+.disclaimer-banner { border-radius: 13px; gap: 14px; padding: 16px 18px; }
+.disclaimer-banner strong { font-size: 12px; }
+.disclaimer-banner p { font-size: 11px; }
+.inline-notice { border-radius: 11px; font-size: 13px; padding: 12px 14px; }
+.market-search { border-radius: 14px; height: 54px; padding: 0 17px; }
+.market-search input { font-size: 14px; }
+.filter-tabs button { border-radius: 9px; font-size: 12px; padding: 9px 13px; }
+.filter-tabs button.selected { background: var(--surface-hover); color: var(--text); }
+.market-columns, .detail-layout { gap: 20px; }
+.market-side-card { border-radius: 16px; }
+.market-side-card h3 { font-size: 24px; }
+.market-side-card p { font-size: 12px; }
+.empty-state h3 { font-size: 16px; }
+.empty-state p { font-size: 13px; }
+.api-footnote { font-size: 11px; }
+.back-button { font-size: 12px; }
+.asset-overview { padding-top: 7px; }
+.avatar-large { height: 54px; width: 54px; }
+.asset-title-line h1 { font-size: 24px; letter-spacing: -.7px; }
+.asset-ticker { font-size: 12px; }
+.asset-type-pill { border-radius: 6px; font-size: 10px; padding: 5px 8px; }
+.watch-button { border-radius: 9px; font-size: 12px; padding: 9px 12px; }
+.asset-current-price > strong { font-size: 32px; }
+.asset-current-price > span { font-size: 12px; }
+.detail-chart-panel { padding: 12px 20px 0; }
+.chart-value-date strong { font-size: 18px; }
+.chart-value-date span, .range-picker button { font-size: 11px; }
+.about-grid { padding: 0 22px 20px; }
+.about-grid span { font-size: 11px; }
+.about-grid strong { font-size: 12px; }
+.trade-panel { border-radius: 16px; padding: 22px; }
+.trade-field-label label { font-size: 12px; }
+.trade-field-label span { font-size: 10px; }
+.quantity-input { border-radius: 10px; height: 46px; }
+.quantity-input input { font-size: 14px; }
+.quick-amounts button { border-radius: 7px; font-size: 10px; padding: 8px 4px; }
+.order-info-row span, .order-total span, .buying-power-line span { font-size: 11px; }
+.order-info-row strong, .order-total strong, .buying-power-line strong { font-size: 12px; }
+.trade-disclaimer, .market-hours-note { font-size: 10px; }
+.portfolio-stats { border-radius: 14px; padding: 20px 0; }
+.portfolio-stats > div { padding: 0 23px; }
+.portfolio-stats span, .portfolio-stats small { font-size: 11px; }
+.portfolio-stats strong { font-size: 20px; }
+.data-table th { font-size: 10px; padding: 12px 17px; }
+.data-table td { font-size: 12px; padding: 14px 17px; }
+.table-asset strong { font-size: 12px; }
+.table-asset small { font-size: 10px; }
+.activity-count { border-radius: 11px; padding: 11px 14px; }
+.activity-count span { font-size: 11px; }
+.activity-toolbar { padding: 15px 18px; }
+.activity-filters select, .activity-filters input, .settings-field select { border-radius: 9px; font-size: 11px; min-height: 36px; padding: 0 10px; }
+.trade-row { gap: 13px; min-height: 76px; }
+.trade-description strong, .trade-value strong { font-size: 12px; }
+.trade-description span, .trade-value small { font-size: 10px; }
+.settings-section { border-radius: 16px; padding: 22px; }
+.settings-icon { border-radius: 10px; height: 40px; width: 40px; }
+.settings-field { gap: 8px; margin-bottom: 16px; }
+.settings-field label { font-size: 11px; }
+.settings-field > small { font-size: 10px; }
+.secret-input, .input-with-prefix, .input-with-suffix { border-radius: 9px; }
+.secret-input input, .input-with-prefix input, .input-with-suffix input { font-size: 12px; min-height: 40px; }
+.key-security { border-radius: 9px; font-size: 10px; padding: 11px; }
+.theme-options > button { border-radius: 10px; font-size: 11px; padding: 11px 6px; }
+.reset-row strong { font-size: 11px; }
+.reset-row span { font-size: 10px; }
+.onboarding-card { border-radius: 22px; }
+.onboarding-card h1 { font-size: 29px; }
+.onboarding-card > p { font-size: 13px; }
+.toast, .storage-warning { border-radius: 12px; }
+:root[data-theme='dark'] .storage-warning {
+  background: #3a3220;
+  border-color: #51462c;
+  color: #efd78f;
+}
+
+@media (max-width: 650px) {
+  .page-content { padding-top: 27px; }
+  .welcome-row h1, .page-heading h1 { font-size: 25px; }
+  .welcome-row p, .page-heading p { font-size: 11px; }
+  .summary-grid, .content-grid { gap: 10px; }
+  .summary-card { min-height: 142px; padding: 14px; }
+  .balance-card { min-height: 154px; }
+  .summary-heading { font-size: 10px; }
+  .summary-icon { height: 27px; width: 27px; }
+  .summary-value { font-size: 22px; }
+  .summary-change, .summary-subtext, .summary-action { font-size: 9px; }
+  .panel-header { padding: 15px 14px 12px; }
+  .panel-header h2 { font-size: 14px; }
+  .panel-header p { font-size: 10px; }
+  .asset-list { padding: 0 12px 7px; }
+  .asset-row { min-height: 59px; }
+  .asset-avatar { height: 35px; width: 35px; }
+  .asset-names strong, .asset-quote strong { font-size: 11px; }
+  .asset-names small, .asset-quote span { font-size: 9px; }
+  .market-search { height: 46px; padding: 0 12px; }
+  .market-search input { font-size: 11px; }
+  .filter-tabs button { font-size: 10px; padding: 7px 9px; }
+  .detail-chart-panel { padding: 10px 12px 0; }
+  .trade-panel { padding: 16px; }
+  .portfolio-stats { padding: 14px 0; }
+  .portfolio-stats > div { padding: 0 10px; }
+  .portfolio-stats span, .portfolio-stats small { font-size: 8px; }
+  .portfolio-stats strong { font-size: 15px; }
+  .settings-section { padding: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
