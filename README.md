@@ -19,10 +19,10 @@ Practice stock and crypto trading with virtual money, explore real markets, and 
 
 <!-- Add your app screenshot at docs/screenshot.png -->
 <p align="center">
-  <img src="./docs/screenshot.png" alt="TradeGame dashboard screenshot" width="900" />
+ <img width="1470" height="956" alt="Screenshot 2026-12-23 at 17 40 01" src="https://github.com/user-attachments/assets/1d56c491-8d38-4147-af2b-16662b4e5931" />
+
 </p>
 
-> 💡 **Add a screenshot:** Save an app screenshot as `docs/screenshot.png`, then replace the placeholder above.
 
 ---
 
