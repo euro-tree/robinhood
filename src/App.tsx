@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Bell, Check, LineChart, Menu, Settings, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Bell, Check, Menu, Moon, Search, Settings, ShieldCheck, Sun } from 'lucide-react';
 import type { Account, Asset, Candle, Preferences, Quote, Trade } from './types';
 import { cents, precision, quantityFormat } from './lib/money';
 import { getAssetLogos, getBatchQuotes, getHistory, getQuote, searchAssets } from './lib/dataProviders';
@@ -40,6 +40,7 @@ function App() {
   const [showKeys, setShowKeys] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
+  const [isDark, setIsDark] = useState(false);
 
   const visibleAssets = useMemo(() => {
     const all = [...featured, ...account.watchlist, ...account.holdings.map((holding) => holding.asset)];
@@ -319,12 +320,33 @@ function App() {
     const applyTheme = () => {
       const dark = preferences.theme === 'dark' || (preferences.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      setIsDark(dark);
     };
     applyTheme();
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     media.addEventListener('change', applyTheme);
     return () => media.removeEventListener('change', applyTheme);
   }, [preferences.theme]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSelected(null);
+        setPage('market');
+        setMenuOpen(false);
+        window.setTimeout(() => {
+          document.getElementById('market-search-input')?.focus();
+        }, 40);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const toggleQuickTheme = () => {
+    setTheme(isDark ? 'light' : 'dark');
+  };
 
   const downloadBackup = () => {
     const blob = new Blob([exportAccount(account, preferences)], { type: 'application/json' });
@@ -412,7 +434,7 @@ function App() {
           notify={notify}
         />;
       case 'home':
-        return         <Dashboard
+        return <Dashboard
           account={account}
           quotes={quotes}
           portfolioValue={portfolioValue}
@@ -428,28 +450,55 @@ function App() {
     }
   };
 
+  const currentNavLabel = selected
+    ? 'Markets'
+    : navItems.find((item) => item.id === page)?.label ?? 'Settings';
+
   return (
     <StockLogosContext.Provider value={stockLogos}>
     <div className="app-shell">
+      <div className="ambient-bg" aria-hidden="true" />
       <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
-        <div className="brand"><div className="brand-mark"><LineChart size={20} strokeWidth={2.7} /></div><span>trade<span className="brand-accent">game</span></span></div>
-        <div className="workspace-label">YOUR WORKSPACE</div>
-        <nav className="side-nav">
+        <button className="brand" onClick={() => goTo('home')} aria-label="Go to Overview">
+          <div className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M5 17L10.2 11.4L13.8 14.5L19 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M14.5 7H19V11.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <span className="brand-wordmark">Trade<span className="brand-accent">Game</span></span>
+          <span className="brand-pill">SIM</span>
+        </button>
+
+        <div className="workspace-label">WORKSPACE</div>
+        <nav className="side-nav" aria-label="Main navigation">
           {navItems.map(({ id, label, icon: Icon }) => (
             <button key={id} className={`nav-item ${page === id && !selected ? 'active' : ''}`} onClick={() => goTo(id)}>
-              <Icon size={18} strokeWidth={1.8} /><span>{label}</span>{id === 'activity' && account.trades.length > 0 && <span className="nav-count">{account.trades.length}</span>}
+              <span className="nav-icon-wrap"><Icon size={18} strokeWidth={2} /></span>
+              <span>{label}</span>
+              {id === 'activity' && account.trades.length > 0 && <span className="nav-count">{account.trades.length}</span>}
+              {id === 'portfolio' && account.holdings.length > 0 && <span className="nav-dot" />}
             </button>
           ))}
         </nav>
+
         <div className="sidebar-bottom">
-          <div className="sidebar-tip">
-            <div className="tip-icon"><Sparkles size={16} /></div>
-            <strong>Learn by doing</strong>
-            <p>Practice with real market data. Your money stays virtual.</p>
-            <button onClick={() => goTo('market')}>Explore markets <ArrowRight size={14} /></button>
-          </div>
-          <button className={`nav-item ${page === 'settings' ? 'active' : ''}`} onClick={() => goTo('settings')}><Settings size={18} /><span>Settings</span></button>
-          <div className="sidebar-footer"><ShieldCheck size={14} /> Simulation only</div>
+          <button className="sidebar-metal-card" onClick={() => goTo('market')}>
+            <div className="metal-card-glow" aria-hidden="true" />
+            <div className="metal-card-top">
+              <span className="metal-chip" aria-hidden="true" />
+              <span className="metal-badge">ULTRA SIM</span>
+            </div>
+            <strong>Zero-risk trading</strong>
+            <p>Live market prices with virtual funds. Build conviction first.</p>
+            <span className="metal-cta">Explore markets <ArrowRight size={13} /></span>
+          </button>
+
+          <button className={`nav-item ${page === 'settings' && !selected ? 'active' : ''}`} onClick={() => goTo('settings')}>
+            <span className="nav-icon-wrap"><Settings size={18} strokeWidth={2} /></span>
+            <span>Settings</span>
+          </button>
+          <div className="sidebar-footer"><ShieldCheck size={13} /> Virtual funds only · Real data</div>
         </div>
       </aside>
 
@@ -458,25 +507,62 @@ function App() {
         <header className="topbar">
           <div className="topbar-left">
             <button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setMenuOpen(true)}><Menu size={20} /></button>
-            <div className="breadcrumb"><span>{selected ? 'Markets' : navItems.find((item) => item.id === page)?.label ?? 'Settings'}</span>{selected && <><span className="crumb-slash">/</span><strong>{selected.symbol}</strong></>}</div>
+            <div className="breadcrumb">
+              <span>{currentNavLabel}</span>
+              {selected && <><span className="crumb-slash">/</span><strong>{selected.symbol}</strong></>}
+            </div>
           </div>
+
+          <button
+            className="topbar-search"
+            onClick={() => {
+              setSelected(null);
+              setPage('market');
+              window.setTimeout(() => document.getElementById('market-search-input')?.focus(), 40);
+            }}
+            aria-label="Search markets"
+          >
+            <Search size={15} />
+            <span>Search stocks, ETFs, crypto...</span>
+            <kbd>⌘K</kbd>
+          </button>
+
           <div className="topbar-actions">
-            <div className="market-status"><span className="status-dot" /> Markets live</div>
-            <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18} /><span className="notification-dot" /></button>
-            <button className="user-avatar" onClick={() => goTo('settings')}>TG</button>
+            <div className="market-status"><span className="status-dot" /> Live feed</div>
+            <button
+              className="icon-button theme-toggle-btn"
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={toggleQuickTheme}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {isDark ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+            <button className="icon-button notification-button" aria-label="Notifications" onClick={() => notify('All market feeds are running normally.')}>
+              <Bell size={17} />
+              <span className="notification-dot" />
+            </button>
+            <button className="user-avatar" onClick={() => goTo('settings')} aria-label="Account settings">
+              <span>TG</span>
+            </button>
           </div>
         </header>
         {!account.onboarded && <Onboarding balance={onboardingBalance} setBalance={setOnboardingBalance} onSubmit={finishOnboarding} />}
         <div className="page-content">{renderPage()}</div>
-        <footer className="legal-footer">TradeGame is a simulation. No real money is invested. Not financial advice.</footer>
+        <footer className="legal-footer">TradeGame is a paper-trading simulation. No real money is invested. Not financial advice.</footer>
       </main>
       {!storageAvailable && <div className="storage-warning"><ShieldCheck size={16} /> Browser storage is unavailable. Changes may not persist.</div>}
-      {toast && <div className="toast"><Check size={17} />{toast}</div>}
-      <nav className="mobile-nav">
+      {toast && <div className="toast"><Check size={16} /><span>{toast}</span></div>}
+      <nav className="mobile-nav" aria-label="Mobile navigation">
         {navItems.slice(0, 4).map(({ id, label, icon: Icon }) => (
-          <button key={id} className={page === id && !selected ? 'active' : ''} onClick={() => goTo(id)}><Icon size={19} /><span>{label}</span></button>
+          <button key={id} className={page === id && !selected ? 'active' : ''} onClick={() => goTo(id)}>
+            <span className="mobile-nav-icon"><Icon size={19} strokeWidth={page === id && !selected ? 2.4 : 1.9} /></span>
+            <span>{label}</span>
+          </button>
         ))}
-        <button className={page === 'settings' ? 'active' : ''} onClick={() => goTo('settings')}><Settings size={19} /><span>Settings</span></button>
+        <button className={page === 'settings' && !selected ? 'active' : ''} onClick={() => goTo('settings')}>
+          <span className="mobile-nav-icon"><Settings size={19} strokeWidth={page === 'settings' && !selected ? 2.4 : 1.9} /></span>
+          <span>Settings</span>
+        </button>
       </nav>
     </div>
     </StockLogosContext.Provider>
